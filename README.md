@@ -1,8 +1,17 @@
 # fiff
 
-FIFF, a text diff that reads two files in chunks until they differ, then token
-by token until a token of one is found among the other's, and its check
-against a reference diff.
+A text diff that reads only as far as it must, ported from my C# competition
+entry with its bugs fixed.
+
+Live at [iguigova.github.io/fiff](https://iguigova.github.io/fiff/): it runs
+the port in your browser, on the original's test files or any text, and
+checks every answer it gives.
+
+## How it works
+
+FIFF reads two files in chunks until they differ, then token by token until a
+token of one is found among the other's. A difference ends there, so the diff
+never looks past the end of a change.
 
 - `original/` is FIFFConsole 0.2 in C#, unchanged, from the `FIFFConsole`
   branch of `snippets_cs` at `e9d8cb1`: its source, documentation and test
@@ -13,11 +22,9 @@ against a reference diff.
   in `check/cases.js`, writing `record/csharp/<case>.out`.
 - `src/fiff.js` is the JS port, for Node and the browser, with no
   dependencies; `src/cli.js` takes FIFFConsole's arguments.
-- `index.html` and `demo/` are the page at https://iguigova.github.io/fiff/:
-  it runs the port in the browser on the original's test files or any text,
-  marks each difference in both files and judges the answer with
-  `check/check.js`. It loads `../brand.css` and `../brand.js` from the site
-  root.
+- `index.html` and `demo/` are the page. It marks each difference in both
+  files and judges the answer with `check/check.js`. It loads `../brand.css`
+  and `../brand.js` from the site root.
 - `check/` judges a result. A correct answer counts as many differences as
   it lists, and each sits in its file where it says; in ordered mode,
   removing them leaves the same text in both files; in unordered mode, each
@@ -26,12 +33,6 @@ against a reference diff.
   repeats count, as the pseudo-code of `original/doc/FIFF.html` clears a
   matched pair. Its size is the tokens the differences hold, against the
   smallest diff by longest common subsequence.
-
-`npm test` runs the checks on the port's answers, holds them to no larger
-than the original's in ordered mode and to the original's wherever the
-original passes every check and the smallest diff, and runs the port's and
-the checker's own tests. `npm run original` runs the checks and the smallest
-diff on the record.
 
 The cases are those of `original/test/TestHarness.bat` whose files the branch
 holds, under the five argument sets of `FIFFConsoleTestHarness.bat`, and the
@@ -66,8 +67,26 @@ The port fixes the first four causes at their source in `src/fiff.js`:
   its file has been read: in ordered mode where the other side's text goes,
   in unordered mode the end of the file.
 
+## Use it
+
+```bash
+node src/cli.js file1.txt file2.txt   # FIFFConsole's arguments: <file1> <file2> [<delimiter code> [<ordered> [<buffer> [<format>]]]]
+npm test                              # the checks on the port's answers, and the port's and the checker's own tests
+npm run original                      # the checks and the smallest diff on the original's record
+npm run record                        # rebuild the record from the C# original, in Docker
+```
+
+`npm test` holds the port to no larger than the original in ordered mode, and
+to the original's answer wherever the original passes every check and the
+smallest diff.
+
+## Edges
+
 The fifth cause is FIFF's design, which trades the smallest diff for time
 linear in the differences when they are few (`original/README`,
-`original/doc/FIFF.html`): the port
-keeps it, and on the competition test reports 25 lines where the smallest
-diff is 19.
+`original/doc/FIFF.html`). The port keeps it: on the competition test it
+reports 25 lines where the smallest diff is 19.
+
+## Licence
+
+MIT, in [LICENSE](LICENSE).
