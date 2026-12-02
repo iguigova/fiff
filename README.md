@@ -89,4 +89,4 @@ reports 25 lines where the smallest diff is 19.
 
 ## Licence
 
-MIT, in [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
