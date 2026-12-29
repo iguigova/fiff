@@ -8,6 +8,9 @@ import { checks, locate, size } from '../check/check.js';
 
 const TEST = 'original/test/';
 
+// The longest file, in bytes, that is set in large type.
+const LARGE_TYPE = 200;
+
 // Each example is two of the original's test files and the options to read
 // them with.
 const EXAMPLES = {
@@ -94,6 +97,8 @@ const render = () => {
   const result = run($('text1').value, $('text2').value, delimiter, ordered);
   $('view1').replaceChildren(...view(result.bytes1, spans(result.bytes1, result.hunks, 'pos1', 'text1')));
   $('view2').replaceChildren(...view(result.bytes2, spans(result.bytes2, result.hunks, 'pos2', 'text2')));
+  const long = Math.max(result.bytes1.length, result.bytes2.length) > LARGE_TYPE;
+  for (const id of ['view1', 'view2']) $(id).classList.toggle('long', long);
   $('diffs').replaceChildren(...result.hunks.map(row));
   $('summary').textContent = summary(result);
 };

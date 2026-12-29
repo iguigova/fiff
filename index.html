@@ -11,7 +11,7 @@
 <script src="../analytics.js"></script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap spread">
   <header>
     <div>
       <h1>fiff</h1>
@@ -20,126 +20,89 @@
   </header>
 
   <main>
-    <section>
-      <h2>What it is</h2>
-      <div>
-        <p>FIFF compares two text files and lists where they differ. I wrote
-          it in C# for Code Project's Code Lean and Mean competition, where
-          the goal was a diff that is fast and small on large files with few
-          changes. Its article survives in the
-          <a href="http://web.archive.org/web/20120110151009/http://www.codeproject.com:80/KB/recipes/FIFF.aspx">Wayback
-          Machine's copy</a> of 10 January 2012.</p>
-        <p>This is its JavaScript port, running in your browser. It fixes
-          four bugs the original has, and keeps its one deliberate
-          trade-off.</p>
+    <section class="stage" aria-labelledby="marked">
+      <h2 class="sr" id="marked">Two files, their differences marked</h2>
+      <div class="files">
+        <div>
+          <h3>File 1</h3>
+          <pre id="view1" class="view" tabindex="0" aria-label="File 1, differences marked"></pre>
+        </div>
+        <div>
+          <h3>File 2</h3>
+          <pre id="view2" class="view" tabindex="0" aria-label="File 2, differences marked"></pre>
+        </div>
       </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
     </section>
 
-    <section>
-      <h2>How it works</h2>
-      <div>
-        <ol>
-          <li>Read both files a chunk at a time. While the chunks match,
-            there is nothing to do.</li>
-          <li>At the first chunk that differs, read it again as tokens. A
-            token ends at the delimiter you choose, a space or a line end,
-            and always at a line end.</li>
-          <li>Walk both token lists side by side. When the two current tokens
-            differ, look for each one among the other side's tokens read so
-            far. The nearer match ends the difference.</li>
-          <li>Report what came before the match on each side, ignoring case,
-            then go back to reading chunks.</li>
-        </ol>
-        <p>Unordered mode reads every token and asks only whether the other
-          file has it, anywhere. Each token cancels one copy on the other
-          side, so the same words in another order are no difference, and a
-          repeated word still counts.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Try it</h2>
-      <div>
+    <div class="support">
+      <section>
+        <h2>Same number, same difference</h2>
+        <p>Each mark is a place where the two files part ways. The number says which mark in one file answers which in the other.</p>
+      </section>
+      <section>
+        <h2>Pick another pair</h2>
         <form id="demo" class="demo">
-          <fieldset class="options">
-            <legend>Options</legend>
-            <label>Example
-              <select id="example">
-                <option value="moved">A word moved</option>
-                <option value="unordered">The same words, unordered</option>
-                <option value="sister">Words added</option>
-                <option value="grid">The competition test</option>
-              </select>
-            </label>
-            <label>Tokens end at
-              <select id="delimiter">
-                <option value="32">a space</option>
-                <option value="10">a line end</option>
-              </select>
-            </label>
-            <label class="check"><input type="checkbox" id="ordered" checked> Ordered</label>
-          </fieldset>
-          <div class="files">
-            <label>File 1 <textarea id="text1" rows="5" spellcheck="false"></textarea></label>
-            <label>File 2 <textarea id="text2" rows="5" spellcheck="false"></textarea></label>
-          </div>
+          <label>Example
+            <select id="example">
+              <option value="moved">A word moved</option>
+              <option value="unordered">The same words, unordered</option>
+              <option value="sister">Words added</option>
+              <option value="grid">The competition test</option>
+            </select>
+          </label>
+          <label>Tokens end at
+            <select id="delimiter">
+              <option value="32">a space</option>
+              <option value="10">a line end</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="ordered" checked> Ordered</label>
         </form>
+      </section>
+    </div>
 
-        <p id="summary" class="summary" aria-live="polite"></p>
-
-        <div class="files" aria-label="The files with their differences marked">
-          <div>
-            <h3>File 1</h3>
-            <pre id="view1" class="view" tabindex="0" aria-label="File 1, differences marked"></pre>
-          </div>
-          <div>
-            <h3>File 2</h3>
-            <pre id="view2" class="view" tabindex="0" aria-label="File 2, differences marked"></pre>
-          </div>
-        </div>
-
-        <div class="table" tabindex="0" role="region" aria-labelledby="diffs-caption">
-          <table>
-            <caption id="diffs-caption">Each difference, as FIFF reports it: where it starts in each file, in bytes, and its text</caption>
-            <thead>
-              <tr><th scope="col">#</th><th scope="col">File 1 at</th><th scope="col">File 1 text</th><th scope="col">File 2 at</th><th scope="col">File 2 text</th></tr>
-            </thead>
-            <tbody id="diffs"></tbody>
-          </table>
-        </div>
+    <section>
+      <h2>Try your own text</h2>
+      <div class="files">
+        <label>File 1 <textarea id="text1" rows="5" spellcheck="false"></textarea></label>
+        <label>File 2 <textarea id="text2" rows="5" spellcheck="false"></textarea></label>
       </div>
+      <div class="table" tabindex="0" role="region" aria-labelledby="diffs-caption">
+        <table>
+          <caption id="diffs-caption">Each difference, as fiff reports it: where it starts in each file, in bytes, and its text</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">File 1 at</th><th scope="col">File 1 text</th><th scope="col">File 2 at</th><th scope="col">File 2 text</th></tr>
+          </thead>
+          <tbody id="diffs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it stays quick</h2>
+      <ol class="steps">
+        <li><h3>Read a chunk of each</h3><p>While the chunks match, there is nothing to do.</p></li>
+        <li><h3>Cut it into tokens</h3><p>Only at the first chunk that differs. A token ends at a space or a line end, as you choose.</p></li>
+        <li><h3>Look for a meeting point</h3><p>Each side’s token is looked for among the other side’s. The nearer match ends the difference.</p></li>
+        <li><h3>Report, and carry on</h3><p>Whatever came before the match is the difference. Then back to chunks.</p></li>
+      </ol>
+      <p>Unordered, it reads every token and asks only whether the other file has it anywhere. The same words in another order are then no difference, and a repeated word still counts.</p>
     </section>
 
     <section>
       <h2>What it trades</h2>
-      <div>
-        <p>A difference ends at the first token both sides share. That is
-          what keeps FIFF quick when changes are few: it never looks past
-          the end of a difference. But a line that repeats through a file,
-          like <code>&lt;TR vAlign=top&gt;</code>, can end a difference too
-          early and split one change into two.</p>
-        <p>The smallest diff, by longest common subsequence, never does
-          that, and costs time in the product of the two lengths. Pick
-          <em>The competition test</em> above: FIFF's differences hold 25
-          lines where the smallest diff holds 19. The original's
-          <a href="original/doc/FIFF.html">article</a> names this case
-          itself.</p>
+      <div class="captions">
+        <div><h3>It never looks past the first match</h3><p>That is what keeps it quick when changes are few.</p></div>
+        <div><h3>A repeated line can fool it</h3><p>A line like <code>&lt;TR vAlign=top&gt;</code> can end a difference too early and split one change into two.</p></div>
+        <div><h3>It isn’t the smallest diff</h3><p>In <em>The competition test</em> its differences hold 25 lines where the smallest diff holds 19. The original’s <a href="original/doc/FIFF.html">article</a> names this case itself.</p></div>
       </div>
     </section>
 
     <section>
-      <h2>The code</h2>
-      <div>
-        <p><code>src/fiff.js</code> is the port, with no dependencies.
-          The demo above judges each answer with the checks the tests use:
-          that it lists as many differences as it counts, that each sits in
-          its file where it says, and, ordered, that taking them out leaves
-          the same text on both sides, or, unordered, that each side holds
-          exactly the tokens the other lacks. The
-          <a href="https://github.com/iguigova/fiff#readme">README</a> traces
-          each of the original's bugs to its line and says how the port
-          fixes it.</p>
-      </div>
+      <h2>Where it comes from</h2>
+      <p>I wrote FIFF in C# for Code Project’s Code Lean and Mean competition, where the goal was a diff that is fast and small on large files with few changes. Its article survives in the <a href="http://web.archive.org/web/20120110151009/http://www.codeproject.com:80/KB/recipes/FIFF.aspx">Wayback Machine’s copy</a> of 10 January 2012.</p>
+      <p>This is its JavaScript port, one file with no dependencies. It fixes four bugs the original has, and the <a href="https://github.com/iguigova/fiff#readme">README</a> traces each to its line. Every answer on this page is judged with the checks the tests use.</p>
     </section>
   </main>
 
