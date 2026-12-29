@@ -3,7 +3,6 @@
    light-dark(light, dark), which follows the theme brand.css sets. */
 
 :root {
-  --mark: light-dark(#fde7d4, #4a2a10);
   --mark-ink: light-dark(#3d2410, #fbe3cf);
 }
 
@@ -31,7 +30,7 @@ textarea {
 .summary { margin: 16px 0 8px; font-weight: 700; }
 
 .view { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow-y: auto; margin: 0 0 16px; }
-mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; outline: 1px solid var(--link); }
+mark { color: var(--mark-ink); padding: 0; border-radius: 2px; outline: 1px solid var(--link); }
 mark.gap { padding: 0 1px; }
 .n {
   display: inline-block; min-width: 1.4em; margin-right: 3px; padding: 0 3px;
@@ -41,7 +40,7 @@ mark.gap { padding: 0 1px; }
 
 .table { overflow: auto; max-height: 24rem; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
-caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+caption { padding-bottom: 6px; }
 th, td { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--hair); }
 td code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
